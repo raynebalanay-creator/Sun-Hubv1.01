@@ -1,0 +1,66 @@
+--[[
+    Sun Hub - Muscle Legends Exploit v1.0
+    Features:
+    - Auto-Kill (Customizable)
+    - Rock Selection
+    - Pet Modifications
+    - Character Customization
+--]]
+
+local Fluent = loadstring(game:HttpGet("https://raw.githubusercontent.com/dawid83583/Fluent/master/Source.lua"))()
+local Window = Fluent:Window("Sun Hub")
+local AutoKillTab = Window:Tab("Auto-Kill")
+local RockTab = Window:Tab("Rocks")
+local PetTab = Window:Tab("Pets")
+local CharacterTab = Window:Tab("Character")
+
+-- Auto-Kill
+local AutoKill = AutoKillTab:Input("Player Name", "", function(value)
+    local targetPlayer = game:GetService("Players"):FindFirstChild(value)
+    if targetPlayer then
+        targetPlayer.Character.Humanoid.Health = 0
+        print("Killed " .. targetPlayer.Name)
+    else
+        print("Player not found")
+    end
+end)
+
+-- Rock Selection
+local Rock = RockTab:Dropdown("Select Rock", {"Red Rock", "Blue Rock", "Green Rock", "Purple Rock", "Orange Rock"}, function(selectedRock)
+    local player = game:GetService("Players").LocalPlayer
+    local rockColor = selectedRock:lower():gsub("rock", "")
+    player.Rock.Value = rockColor
+end)
+
+-- Pet Modifications
+local PetHealth = PetTab:Slider("Pet Health", 0, 100, 100)
+local PetDamage = PetTab:Slider("Pet Damage", 0, 100, 10)
+local PetSpeed = PetTab:Slider("Pet Speed", 0, 100, 10)
+
+PetTab:Button("Update Pet Stats", function()
+    local player = game:GetService("Players").LocalPlayer
+    player.Pet.Health.Value = PetHealth.Value
+    player.Pet.Damage.Value = PetDamage.Value
+    player.Pet.Speed.Value = PetSpeed.Value
+end)
+
+-- Character Customization
+local Character = CharacterTab:Dropdown("Character", {"Sword Master", "Demon Slayer", "Phoenix", "Golden Dragon"}, function(selectedCharacter)
+    local player = game:GetService("Players").LocalPlayer
+    player.CharacterModel.Model.Value = selectedCharacter
+end)
+
+-- Key Bindings
+local AutoKillKey = AutoKillTab:Keybind("Auto-Kill Key", Enum.KeyCode.C, function()
+    local targetPlayerName = AutoKill.Value
+    local targetPlayer = game:GetService("Players"):FindFirstChild(targetPlayerName)
+    if targetPlayer then
+        targetPlayer.Character.Humanoid.Health = 0
+        print("Killed " .. targetPlayer.Name)
+    else
+        print("Player not found")
+    end
+end)
+
+-- Print message on load
+print("[Sun Hub] Loaded successfully!")
